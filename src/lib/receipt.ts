@@ -1,0 +1,262 @@
+import { jsPDF } from "jspdf";
+import {
+  CONTACT_PHONE_DISPLAY,
+  formatCAD,
+  WHATSAPP_NUMBER,
+  type ProductItem,
+} from "@/data/products";
+
+export interface ReceiptLineItem {
+  product: ProductItem;
+  quantity: number;
+}
+
+export interface ReceiptDetails {
+  orderId: string;
+  createdAt: string;
+  items: ReceiptLineItem[];
+  customerName?: string;
+  notes?: string;
+}
+
+export function createReceiptMeta(): { orderId: string; createdAt: string } {
+  const now = new Date();
+  const code = Math.floor(100000 + Math.random() * 900000);
+  return {
+    orderId: `CV-CA-${code}`,
+    createdAt: now.toLocaleString("en-CA", {
+      year: "numeric",
+      month: "short",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    }),
+  };
+}
+
+export function buildWhatsAppOrderUrl({
+  orderId,
+  createdAt,
+  items,
+  customerName,
+  notes,
+}: {
+  orderId?: string;
+  createdAt?: string;
+  items: ReceiptLineItem[];
+  customerName?: string;
+  notes?: string;
+}): string {
+  const totalItems = items.reduce((sum, e) => sum + e.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, e) => sum + e.product.price * e.quantity,
+    0
+  );
+
+  const divider = "========================";
+  const thinDivider = "------------------------";
+  const lines = ["*CARVIBES CANADA — NEW ORDER*", divider];
+
+  if (orderId) lines.push(`*Order Ref :* #${orderId}`);
+  if (createdAt) lines.push(`*Date :* ${createdAt}`);
+  if (customerName?.trim()) {
+    lines.push(`*Customer :* ${customerName.trim()}`);
+  }
+
+  lines.push(thinDivider, "*ORDER ITEMS*", "");
+
+  items.forEach((entry, i) => {
+    const lineTotal = formatCAD(entry.product.price * entry.quantity);
+    lines.push(`*${i + 1}. ${entry.product.name}*`);
+    if (entry.product.size) {
+      lines.push(`   Size: ${entry.product.size}`);
+    }
+    lines.push(
+      `   Qty: ${entry.quantity} | Unit: ${formatCAD(
+        entry.product.price
+      )} | *${lineTotal}*`
+    );
+    lines.push("");
+  });
+
+  lines.push(
+    divider,
+    `*Total Items :* ${totalItems}`,
+    `*GRAND TOTAL : ${formatCAD(subtotal)} CAD*`,
+    divider
+  );
+
+  if (notes?.trim()) {
+    lines.push(`*Delivery / Notes :* ${notes.trim()}`, thinDivider);
+  }
+
+  lines.push("Please confirm order availability and delivery. Thank you!");
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    lines.join("\n")
+  )}`;
+}
+
+export function downloadReceiptPdf(details: ReceiptDetails): void {
+  const doc = new jsPDF({ unit: "pt", format: "a4" });
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const margin = 44;
+  let y = 0;
+
+  // Top Orange Brand Banner
+  doc.setFillColor(249, 115, 22);
+  doc.rect(0, 0, pageWidth, 92, "F");
+
+  doc.setTextColor(255, 255, 255);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(22);
+  doc.text("CARVIBES CANADA", margin, 44);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.text(
+    `Automotive Care Products & Detailing Solutions  |  Tel: ${CONTACT_PHONE_DISPLAY}`,
+    margin,
+    66
+  );
+
+  // Order Ref & Date Box
+  y = 122;
+  doc.setTextColor(24, 24, 27);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.text("ORDER RECEIPT", margin, y);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(82, 82, 91);
+  doc.text(`Order Ref: ${details.orderId}`, pageWidth - margin, y - 6, {
+    align: "right",
+  });
+  doc.text(`Date: ${details.createdAt}`, pageWidth - margin, y + 10, {
+    align: "right",
+  });
+
+  y += 26;
+  if (details.customerName?.trim()) {
+    doc.setTextColor(24, 24, 27);
+    doc.setFont("helvetica", "bold");
+    doc.text("Customer: ", margin, y);
+    doc.setFont("helvetica", "normal");
+    doc.text(details.customerName.trim(), margin + 58, y);
+    y += 16;
+  }
+
+  if (details.notes?.trim()) {
+    doc.setTextColor(24, 24, 27);
+    doc.setFont("helvetica", "bold");
+    doc.text("Notes: ", margin, y);
+    doc.setFont("helvetica", "normal");
+    const wrappedNotes = doc.splitTextToSize(
+      details.notes.trim(),
+      pageWidth - margin * 2 - 42
+    );
+    doc.text(wrappedNotes, margin + 42, y);
+    y += wrappedNotes.length * 13 + 6;
+  }
+
+  // Table Header
+  y += 12;
+  doc.setFillColor(244, 244, 245);
+  doc.rect(margin, y, pageWidth - margin * 2, 26, "F");
+  doc.setTextColor(39, 39, 42);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(9.5);
+  doc.text("#", margin + 8, y + 17);
+  doc.text("PRODUCT", margin + 28, y + 17);
+  doc.text("QTY", pageWidth - margin - 145, y + 17, { align: "right" });
+  doc.text("UNIT", pageWidth - margin - 80, y + 17, { align: "right" });
+  doc.text("TOTAL", pageWidth - margin - 8, y + 17, { align: "right" });
+
+  y += 38;
+
+  // Items
+  const totalItems = details.items.reduce((sum, e) => sum + e.quantity, 0);
+  const subtotal = details.items.reduce(
+    (sum, e) => sum + e.product.price * e.quantity,
+    0
+  );
+
+  details.items.forEach((entry, idx) => {
+    if (y > 740) {
+      doc.addPage();
+      y = 50;
+    }
+
+    doc.setTextColor(24, 24, 27);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(10);
+    doc.text(`${idx + 1}`, margin + 8, y);
+
+    const titleLines = doc.splitTextToSize(entry.product.name, 250);
+    doc.text(titleLines, margin + 28, y);
+
+    doc.setFont("helvetica", "normal");
+    doc.text(`${entry.quantity}`, pageWidth - margin - 145, y, {
+      align: "right",
+    });
+    doc.text(formatCAD(entry.product.price), pageWidth - margin - 80, y, {
+      align: "right",
+    });
+    doc.setFont("helvetica", "bold");
+    doc.text(
+      formatCAD(entry.product.price * entry.quantity),
+      pageWidth - margin - 8,
+      y,
+      { align: "right" }
+    );
+
+    const rowHeight = titleLines.length * 13;
+    if (entry.product.size) {
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(113, 113, 122);
+      doc.text(entry.product.size, margin + 28, y + rowHeight);
+      y += rowHeight + 18;
+    } else {
+      y += rowHeight + 10;
+    }
+
+    doc.setDrawColor(228, 228, 231);
+    doc.line(margin, y - 6, pageWidth - margin, y - 6);
+  });
+
+  // Summary Box
+  y += 14;
+  doc.setFillColor(255, 247, 237);
+  doc.rect(pageWidth - margin - 230, y, 230, 56, "F");
+  doc.setDrawColor(251, 146, 60);
+  doc.rect(pageWidth - margin - 230, y, 230, 56, "S");
+
+  doc.setTextColor(82, 82, 91);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9.5);
+  doc.text(`Total Items: ${totalItems}`, pageWidth - margin - 216, y + 20);
+
+  doc.setTextColor(234, 88, 12);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  doc.text(
+    `Estimated Total: ${formatCAD(subtotal)} CAD`,
+    pageWidth - margin - 216,
+    y + 42
+  );
+
+  // Footer
+  doc.setTextColor(161, 161, 170);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.text(
+    "Thank you for choosing CarVibes Canada! Contact us at +1 647 928 7443.",
+    pageWidth / 2,
+    800,
+    { align: "center" }
+  );
+
+  doc.save(`CarVibes-Canada-Receipt-${details.orderId}.pdf`);
+}
