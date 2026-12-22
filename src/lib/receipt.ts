@@ -97,31 +97,73 @@ export function buildWhatsAppOrderUrl({
   )}`;
 }
 
-export function downloadReceiptPdf(details: ReceiptDetails): void {
+function loadImageAsDataUrl(src: string): Promise<{
+  dataUrl: string;
+  width: number;
+  height: number;
+} | null> {
+  return new Promise((resolve) => {
+    const img = new window.Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return resolve(null);
+        ctx.drawImage(img, 0, 0);
+        resolve({
+          dataUrl: canvas.toDataURL("image/png"),
+          width: img.naturalWidth,
+          height: img.naturalHeight,
+        });
+      } catch {
+        resolve(null);
+      }
+    };
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+export async function downloadReceiptPdf(
+  details: ReceiptDetails
+): Promise<void> {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();
   const margin = 44;
   let y = 0;
 
-  // Top Orange Brand Banner
+  // Top Matte-Black Header Banner with Orange Accent Strip (for crisp white+orange logo)
+  doc.setFillColor(10, 10, 12);
+  doc.rect(0, 0, pageWidth, 96, "F");
   doc.setFillColor(249, 115, 22);
-  doc.rect(0, 0, pageWidth, 92, "F");
+  doc.rect(0, 96, pageWidth, 4, "F");
 
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
-  doc.text("CARVIBES CANADA", margin, 44);
+  const logo = await loadImageAsDataUrl("/carvibes canada white logo.png");
+  if (logo) {
+    const logoHeight = 38;
+    const logoWidth = (logo.width / logo.height) * logoHeight;
+    doc.addImage(logo.dataUrl, "PNG", margin, 22, logoWidth, logoHeight);
+  } else {
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(22);
+    doc.text("CARVIBES CANADA", margin, 48);
+  }
 
+  doc.setTextColor(212, 212, 216);
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
+  doc.setFontSize(9.5);
   doc.text(
     `Automotive Care Products & Detailing Solutions  |  Tel: ${CONTACT_PHONE_DISPLAY}`,
     margin,
-    66
+    76
   );
 
-  // Order Ref & Date Box
-  y = 122;
+  // Order Ref & Date
+  y = 132;
   doc.setTextColor(24, 24, 27);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
@@ -252,7 +294,7 @@ export function downloadReceiptPdf(details: ReceiptDetails): void {
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
   doc.text(
-    "Thank you for choosing CarVibes Canada! Contact us at +1 647 928 7443.",
+    `Thank you for choosing CarVibes Canada! Contact us at ${CONTACT_PHONE_DISPLAY}.`,
     pageWidth / 2,
     800,
     { align: "center" }

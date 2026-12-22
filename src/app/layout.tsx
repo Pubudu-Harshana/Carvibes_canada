@@ -19,6 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://carvibes-canada.vercel.app"),
   title: "CarVibes Canada | Automotive Care Products & Detailing Solutions",
   description:
     "Discover professional automotive care products and complete workshop solutions across Canada. Car Shampoo, Interior Care, Exterior Care, and Premium Coatings.",
