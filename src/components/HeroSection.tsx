@@ -97,7 +97,7 @@ export default function HeroSection() {
       className="relative overflow-hidden bg-[#050505]"
     >
       {/* ==================== MOBILE-ONLY STACKED HERO (< 768px) ==================== */}
-      <div className="w-full overflow-x-clip bg-gradient-to-b from-[#ffa51f] via-[#f97316] to-[#ea580c] pt-7 pb-6 md:hidden">
+      <div className="w-full overflow-x-clip bg-gradient-to-b from-[#fde047] via-[#fb923c] to-[#d95807] pt-7 pb-6 md:hidden">
         <div
           className={`flex flex-col items-start px-4 transition-all duration-700 ease-out sm:px-5 ${
             mounted ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
@@ -125,7 +125,7 @@ export default function HeroSection() {
               height={424}
               priority
               unoptimized
-              className="h-auto w-full object-contain contrast-110 saturate-125 drop-shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+              className="h-auto w-full object-contain contrast-110 saturate-125 drop-shadow-[0_2px_8px_rgba(0,0,0,0.22)]"
             />
           </div>
 
@@ -163,8 +163,16 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* 7. Full Vehicle Image BELOW Text & CTAs (Zero overlap, seamless edge blend) */}
-        <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_90%,transparent_100%)]">
+        {/* 7. Full Vehicle Image BELOW Text & CTAs (Zero rectangular edges, seamless 4-side blend) */}
+        <div
+          className="relative mt-4 aspect-[3/2] w-full overflow-hidden"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(ellipse 92% 84% at 50% 54%, #000 58%, transparent 100%)",
+            maskImage:
+              "radial-gradient(ellipse 92% 84% at 50% 54%, #000 58%, transparent 100%)",
+          }}
+        >
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = idx === activeSlide;
             return (
@@ -184,7 +192,7 @@ export default function HeroSection() {
                   priority={idx === 0}
                   unoptimized
                   sizes="100vw"
-                  className="object-contain object-center"
+                  className="object-cover object-center"
                 />
               </div>
             );
