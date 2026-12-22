@@ -32,6 +32,25 @@ body {
   scrollbar-width: none;
 }
 
+@keyframes footerSweep {
+  0% {
+    transform: translateX(-35%);
+  }
+  100% {
+    transform: translateX(35%);
+  }
+}
+
+.footer-wordmark-sweep {
+  animation: footerSweep 7s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark-sweep {
+    animation: none;
+  }
+}
+
 @media print {
   body * {
     visibility: hidden !important;
