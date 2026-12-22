@@ -19,11 +19,29 @@ export interface ReceiptDetails {
   notes?: string;
 }
 
+const ORDER_CODE_ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+
 export function createReceiptMeta(): { orderId: string; createdAt: string } {
   const now = new Date();
-  const code = Math.floor(100000 + Math.random() * 900000);
+  const yy = String(now.getFullYear()).slice(-2);
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+
+  const bytes = new Uint8Array(4);
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let i = 0; i < bytes.length; i++) {
+      bytes[i] = Math.floor(Math.random() * 256);
+    }
+  }
+  const suffix = Array.from(
+    bytes,
+    (b) => ORDER_CODE_ALPHABET[b % ORDER_CODE_ALPHABET.length]
+  ).join("");
+
   return {
-    orderId: `CV-CA-${code}`,
+    orderId: `CV-${yy}${mm}${dd}-${suffix}`,
     createdAt: now.toLocaleString("en-CA", {
       year: "numeric",
       month: "short",
@@ -167,7 +185,7 @@ export async function downloadReceiptPdf(
   doc.setTextColor(24, 24, 27);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
-  doc.text("ORDER RECEIPT", margin, y);
+  doc.text("ORDER ESTIMATE / RECEIPT", margin, y);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
