@@ -18,16 +18,19 @@ const HERO_SLIDES = [
   {
     id: "porsche-gt3rs",
     image: "/hero.png",
+    mobileImage: "/hero-mobile-1.png",
     alt: "CarVibes Canada Porsche GT3 RS Studio Showcase",
   },
   {
     id: "teal-suv",
     image: "/hero-slide-2.jpg",
+    mobileImage: "/hero-mobile-2.jpg",
     alt: "CarVibes Canada Teal Luxury Performance SUV Studio Showcase",
   },
   {
     id: "teal-coupe",
     image: "/hero-slide-3.jpg",
+    mobileImage: "/hero-mobile-3.jpg",
     alt: "CarVibes Canada Teal Mid-Engine Supercar Studio Showcase",
   },
 ];
@@ -93,8 +96,151 @@ export default function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden bg-[#050505]"
     >
-      {/* ==================== MAIN GOLDEN-YELLOW TO ORANGE STUDIO HERO ==================== */}
-      <div className="relative min-h-[540px] w-full overflow-hidden bg-gradient-to-br from-[#fef08a] via-[#fbbf24] to-[#ea580c] lg:min-h-[600px]">
+      {/* ==================== MOBILE-ONLY STACKED HERO (< 768px) ==================== */}
+      <div className="w-full overflow-x-clip bg-gradient-to-b from-[#ffa51f] via-[#f97316] to-[#ea580c] pt-7 pb-6 md:hidden">
+        <div
+          className={`flex flex-col items-start px-4 transition-all duration-700 ease-out sm:px-5 ${
+            mounted ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+        >
+          {/* 1. Tagline */}
+          <div className="flex items-center gap-2 text-[10px] font-black italic tracking-[0.11em] text-zinc-950 uppercase min-[390px]:text-[11px]">
+            <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-[2.5px]">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  className="block h-3 w-[4px] -skew-x-[22deg] bg-zinc-950"
+                />
+              ))}
+            </span>
+            <span>ONE BRAND. COMPLETE AUTOMOTIVE SOLUTIONS.</span>
+          </div>
+
+          {/* 2. Official CarVibes Canada Logo (~70% width) */}
+          <div className="mt-4 w-[72%] max-w-[290px]">
+            <Image
+              src="/carvibes canada logo.png"
+              alt="CarVibes Canada"
+              width={1610}
+              height={424}
+              priority
+              unoptimized
+              className="h-auto w-full object-contain contrast-110 saturate-125 drop-shadow-[0_2px_8px_rgba(0,0,0,0.2)]"
+            />
+          </div>
+
+          {/* 3. Heading */}
+          <h2 className="mt-4 text-[24px] leading-[1.15] font-extrabold tracking-tight text-zinc-950 min-[414px]:text-[26px]">
+            Automotive Care Products &amp; Detailing Solutions
+          </h2>
+
+          {/* 4. Description */}
+          <p className="mt-2.5 text-[14px] leading-[1.55] font-medium text-zinc-950/90 min-[414px]:text-[15px]">
+            Professional car care formulas, paint protection, and complete
+            detailing workshop supplies engineered for performance and lasting
+            results.
+          </p>
+
+          {/* 5 & 6. Primary Button + Secondary Underlined Link (44px+ touch targets) */}
+          <div className="mt-5 flex w-full flex-col items-start gap-2.5">
+            <Link
+              href="/products"
+              className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0a0a0a] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-black/25 transition active:scale-[0.98] min-[414px]:w-auto"
+            >
+              <span>Explore Our Products</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+
+            <Link
+              href="/#about"
+              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zinc-950 transition hover:opacity-75"
+            >
+              <span className="border-b-[1.5px] border-zinc-950 pb-0.5">
+                Discover Our Solutions
+              </span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+
+        {/* 7. Full Vehicle Image BELOW Text & CTAs (Zero overlap, seamless edge blend) */}
+        <div className="relative mt-2 aspect-[16/9] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_90%,transparent_100%)]">
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeSlide;
+            return (
+              <div
+                key={`mobile-${slide.id}`}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${
+                  isActive
+                    ? "translate-x-0 scale-100 opacity-100"
+                    : "translate-x-6 scale-[1.03] opacity-0"
+                }`}
+              >
+                <Image
+                  src={slide.mobileImage}
+                  alt={slide.alt}
+                  fill
+                  priority={idx === 0}
+                  unoptimized
+                  sizes="100vw"
+                  className="object-contain object-center"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 8. Slider Controls BELOW the Vehicle */}
+        <div className="mt-3 flex items-center justify-between px-4 sm:px-5">
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs font-bold tracking-wider text-zinc-950">
+              0{activeSlide + 1} — 0{HERO_SLIDES.length}
+            </span>
+            <div className="flex items-center gap-1.5">
+              {HERO_SLIDES.map((slide, idx) => (
+                <button
+                  key={`mobile-dot-${slide.id}`}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Show car ${idx + 1}`}
+                  className="flex h-8 items-center"
+                >
+                  <span
+                    className={`block h-[3px] rounded-full transition-all duration-300 ${
+                      idx === activeSlide
+                        ? "w-7 bg-zinc-950"
+                        : "w-4 bg-zinc-950/35"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={prevSlide}
+              aria-label="Previous car"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-950/50 bg-transparent text-zinc-950 transition active:bg-zinc-950 active:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={nextSlide}
+              aria-label="Next car"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-zinc-950/50 bg-transparent text-zinc-950 transition active:bg-zinc-950 active:text-white"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== DESKTOP / TABLET HERO (>= 768px — UNCHANGED) ==================== */}
+      <div className="relative hidden min-h-[540px] w-full overflow-hidden bg-gradient-to-br from-[#fef08a] via-[#fbbf24] to-[#ea580c] md:block lg:min-h-[600px]">
         {/* Stacked Supercar Slides with Smooth Crossfade & Horizontal Glide */}
         <div
           className="pointer-events-none absolute inset-0 will-change-transform transition-transform duration-300 ease-out"
