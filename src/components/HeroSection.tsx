@@ -141,24 +141,14 @@ export default function HeroSection() {
             results.
           </p>
 
-          {/* 5 & 6. Primary Button + Secondary Underlined Link (44px+ touch targets) */}
-          <div className="mt-5 flex w-full flex-col items-start gap-2.5">
+          {/* 5. Primary Button (44px+ touch target) */}
+          <div className="mt-5 flex w-full flex-col items-start">
             <Link
               href="/products"
               className="group inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#0a0a0a] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-black/25 transition active:scale-[0.98] min-[414px]:w-auto"
             >
               <span>Explore Our Products</span>
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-
-            <Link
-              href="/#about"
-              className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-zinc-950 transition hover:opacity-75"
-            >
-              <span className="border-b-[1.5px] border-zinc-950 pb-0.5">
-                Discover Our Solutions
-              </span>
-              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
