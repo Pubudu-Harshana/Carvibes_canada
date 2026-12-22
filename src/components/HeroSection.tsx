@@ -163,14 +163,16 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* 7. Full Vehicle Image BELOW Text & CTAs (Zero rectangular edges, seamless 4-side blend) */}
+        {/* 7. Full Vehicle Image BELOW Text & CTAs (Zero visible edges on all 4 sides) */}
         <div
-          className="relative mt-4 aspect-[3/2] w-full overflow-hidden"
+          className="relative mt-2 aspect-[3/2] w-full overflow-hidden"
           style={{
             WebkitMaskImage:
-              "radial-gradient(ellipse 92% 84% at 50% 54%, #000 58%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+            WebkitMaskComposite: "source-in",
             maskImage:
-              "radial-gradient(ellipse 92% 84% at 50% 54%, #000 58%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%), linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
+            maskComposite: "intersect",
           }}
         >
           {HERO_SLIDES.map((slide, idx) => {
