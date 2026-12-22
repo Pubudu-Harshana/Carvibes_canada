@@ -39,9 +39,10 @@ export default function Navbar() {
                 : "/carvibes canada white logo.png"
             }
             alt="CarVibes Canada Logo"
-            width={190}
-            height={57}
+            width={1610}
+            height={424}
             priority
+            unoptimized
             className="h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
         </Link>

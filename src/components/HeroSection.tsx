@@ -1,0 +1,284 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Droplets,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { FEATURED_LINES } from "@/data/products";
+
+const HERO_SLIDES = [
+  {
+    id: "porsche-gt3rs",
+    image: "/hero.png",
+    alt: "CarVibes Canada Porsche GT3 RS Studio Showcase",
+  },
+  {
+    id: "teal-suv",
+    image: "/hero-slide-2.jpg",
+    alt: "CarVibes Canada Teal Luxury Performance SUV Studio Showcase",
+  },
+  {
+    id: "teal-coupe",
+    image: "/hero-slide-3.jpg",
+    alt: "CarVibes Canada Teal Mid-Engine Supercar Studio Showcase",
+  },
+];
+
+const CATEGORY_CARDS = [
+  {
+    ...FEATURED_LINES[0],
+    image: "/categories/car-shampoo.jpg",
+    Icon: Droplets,
+  },
+  {
+    ...FEATURED_LINES[1],
+    image: "/categories/interior-care.jpg",
+    Icon: Sparkles,
+  },
+  {
+    ...FEATURED_LINES[2],
+    image: "/categories/exterior-care.jpg",
+    Icon: Layers,
+  },
+  {
+    ...FEATURED_LINES[3],
+    image: "/categories/premium-coatings.jpg",
+    Icon: ShieldCheck,
+  },
+];
+
+export default function HeroSection() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const prevSlide = () => {
+    setActiveSlide((i) => (i - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  };
+
+  const nextSlide = () => {
+    setActiveSlide((i) => (i + 1) % HERO_SLIDES.length);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    setParallax({
+      x: Math.round(nx * -14),
+      y: Math.round(ny * -7),
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setParallax({ x: 0, y: 0 });
+  };
+
+  return (
+    <section
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative overflow-hidden bg-[#050505]"
+    >
+      {/* ==================== MAIN GOLDEN-YELLOW TO ORANGE STUDIO HERO ==================== */}
+      <div className="relative min-h-[540px] w-full overflow-hidden bg-gradient-to-br from-[#fef08a] via-[#fbbf24] to-[#ea580c] lg:min-h-[600px]">
+        {/* Stacked Supercar Slides with Smooth Crossfade & Horizontal Glide */}
+        <div
+          className="pointer-events-none absolute inset-0 will-change-transform transition-transform duration-300 ease-out"
+          style={{
+            transform: `translate3d(${parallax.x}px, ${parallax.y}px, 0) scale(1.03)`,
+          }}
+        >
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === activeSlide;
+            return (
+              <div
+                key={slide.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${
+                  isActive
+                    ? "translate-x-0 scale-100 opacity-100"
+                    : "translate-x-8 scale-[1.03] opacity-0"
+                }`}
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority
+                  unoptimized
+                  sizes="100vw"
+                  className="object-cover object-[75%_center] lg:object-right"
+                />
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Luminous Warm-Yellow Left Spotlight so Orange/Black Logo Stands Out Sharply */}
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_80%_at_18%_42%,rgba(255,248,210,0.92)_0%,rgba(253,224,71,0.72)_42%,rgba(251,191,36,0.18)_74%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#f59e0b]/55 via-transparent to-transparent lg:hidden" />
+
+        {/* Hero Foreground Container */}
+        <div className="relative z-10 mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-12 sm:px-10 lg:min-h-[580px] lg:px-12 lg:py-14">
+          {/* Static Left Content Block (Cleanly separated from car bumper) */}
+          <div
+            className={`max-w-md lg:max-w-[470px] transition-all duration-700 ease-out ${
+              mounted ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+            }`}
+          >
+            {/* Eyebrow with 3 slanted motorsport slashes */}
+            <div className="flex items-center gap-2 whitespace-nowrap text-[9.5px] font-black italic tracking-[0.08em] text-zinc-950 uppercase sm:gap-2.5 sm:text-[13.5px] sm:tracking-[0.14em] lg:-translate-y-4">
+              <span aria-hidden="true" className="inline-flex items-center gap-[3px]">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="block h-3.5 w-[5px] -skew-x-[22deg] bg-zinc-950 sm:h-4 sm:w-[6px]" />
+                ))}
+              </span>
+              <span>ONE BRAND. COMPLETE AUTOMOTIVE SOLUTIONS.</span>
+            </div>
+
+            {/* Official CarVibes Canada Logo */}
+            <div className="mt-5">
+              <h1 className="sr-only">CarVibes Canada</h1>
+              <Image
+                src="/carvibes canada logo.png"
+                alt="CarVibes Canada"
+                width={1610}
+                height={424}
+                priority
+                unoptimized
+                className="h-auto w-[280px] object-contain contrast-110 saturate-125 drop-shadow-[0_2px_6px_rgba(0,0,0,0.22)] sm:w-[390px] lg:w-[450px]"
+              />
+            </div>
+
+            <div className="lg:translate-y-4">
+              <p className="mt-7 text-[17px] font-bold text-zinc-950 sm:text-[19px]">
+                Automotive Care Products &amp; Detailing Solutions
+              </p>
+
+              <p className="mt-2.5 max-w-[410px] text-[13.5px] leading-[1.55] font-medium text-zinc-950/85">
+                Professional car care formulas, paint protection, and complete
+                detailing workshop supplies engineered for performance and lasting
+                results.
+              </p>
+            </div>
+
+            {/* Dual CTAs (Only these buttons shift lower without moving the text above) */}
+            <div className="relative z-10 mt-10 flex flex-wrap items-center gap-5 lg:translate-y-8">
+              <Link
+                href="/products"
+                className="group inline-flex items-center gap-2 rounded-lg bg-[#0a0a0a] px-6 py-3.5 text-sm font-bold text-white shadow-xl shadow-black/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800"
+              >
+                <span>Explore Our Products</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+
+              <Link
+                href="/#about"
+                className="group inline-flex items-center gap-2 border-b-[1.5px] border-zinc-950 pb-1 text-sm font-bold text-zinc-950 transition hover:opacity-75"
+              >
+                <span>Discover Our Solutions</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Bottom-Right Slider Controls (Anchored independently in bottom-right) */}
+          <div className="mt-10 flex items-center justify-end gap-5 lg:absolute lg:right-12 lg:bottom-7 lg:mt-0">
+            <div className="flex items-center gap-3">
+              <span className="font-mono text-xs font-bold tracking-wider text-zinc-950">
+                0{activeSlide + 1} — 0{HERO_SLIDES.length}
+              </span>
+              <div className="flex items-center gap-1.5">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Show car ${idx + 1}`}
+                    className={`h-[3px] rounded-full transition-all duration-300 ${
+                      idx === activeSlide
+                        ? "w-7 bg-zinc-950"
+                        : "w-4 bg-zinc-950/30 hover:bg-zinc-950/60"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous car"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-950/50 bg-transparent text-zinc-950 transition hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next car"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-zinc-950/50 bg-transparent text-zinc-950 transition hover:border-zinc-950 hover:bg-zinc-950 hover:text-white"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== 4 PHOTOGRAPHIC CATEGORY CARDS STRIP ==================== */}
+      <div className="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 bg-[#050505] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+        {CATEGORY_CARDS.map((card) => {
+          const Icon = card.Icon;
+          return (
+            <Link
+              key={card.id}
+              href={`/products?line=${encodeURIComponent(card.name)}`}
+              className="group relative flex min-h-[175px] flex-col justify-between overflow-hidden p-6 transition-colors sm:min-h-[190px]"
+            >
+              {/* Photographic Background */}
+              <Image
+                src={card.image}
+                alt={card.name}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover object-center opacity-75 transition-transform duration-500 ease-out group-hover:scale-110"
+              />
+              {/* Dark Left Scrim for Crisp Text Contrast */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050505]/95 via-[#050505]/70 to-[#050505]/25 transition-opacity duration-300 group-hover:opacity-90" />
+
+              <div className="relative z-10">
+                <Icon className="h-6 w-6 text-orange-500 transition-transform duration-300 group-hover:-translate-y-0.5" />
+                <h2 className="mt-3 text-lg font-bold tracking-tight text-white">
+                  {card.name}
+                </h2>
+                <p className="mt-1 max-w-[200px] text-xs leading-relaxed text-zinc-300">
+                  {card.tagline}
+                </p>
+              </div>
+
+              <div className="relative z-10 mt-4">
+                <ArrowRight className="h-4 w-4 text-zinc-300 transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-orange-400" />
+              </div>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

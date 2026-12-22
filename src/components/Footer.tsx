@@ -120,8 +120,9 @@ export default function Footer() {
               <Image
                 src="/carvibes canada white logo.png"
                 alt="CarVibes Canada"
-                width={220}
-                height={66}
+                width={1610}
+                height={424}
+                unoptimized
                 className="h-12 w-auto object-contain sm:h-14"
               />
             </Link>
