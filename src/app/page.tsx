@@ -20,6 +20,7 @@ import {
 } from "@/data/products";
 import HeroSection from "@/components/HeroSection";
 import FlagshipShowcase from "@/components/FlagshipShowcase";
+import { AirflowBackdrop, SlantedDivider } from "@/components/MotorsportLines";
 
 export default function HomePage() {
   return (
@@ -54,11 +55,13 @@ export default function HomePage() {
       <FlagshipShowcase />
 
       {/* ABOUT CARVIBES SECTION */}
+      <SlantedDivider label="About CarVibes" />
       <section
         id="about"
-        className="border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
+        className="relative overflow-hidden border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <AirflowBackdrop />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-xs font-semibold tracking-[0.22em] text-orange-600 uppercase dark:text-orange-500">
@@ -102,7 +105,7 @@ export default function HomePage() {
 
             {/* Two Core Pillars Card Stack */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs dark:border-white/10 dark:bg-[#101015]">
+              <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Droplets className="h-5 w-5" />
                 </div>
@@ -116,7 +119,7 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs dark:border-white/10 dark:bg-[#101015]">
+              <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Wrench className="h-5 w-5" />
                 </div>
@@ -167,7 +170,7 @@ export default function HomePage() {
               <Link
                 key={category.number}
                 href={`/products?category=${category.number}`}
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-7 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#0c0c10] dark:hover:bg-[#101016]"
+                className="cv-line-trace group flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-7 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#0c0c10] dark:hover:bg-[#101016]"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -204,11 +207,13 @@ export default function HomePage() {
       </section>
 
       {/* WHY CARVIBES CANADA SECTION */}
+      <SlantedDivider label="Why CarVibes Canada" />
       <section
         id="why-us"
-        className="border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
+        className="relative overflow-hidden border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <AirflowBackdrop />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold tracking-[0.22em] text-orange-600 uppercase dark:text-orange-500">
               Why CarVibes Canada?
@@ -222,7 +227,7 @@ export default function HomePage() {
             {WHY_CHOOSE_PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.title}
-                className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#0f0f14]"
+                className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#0f0f14]"
               >
                 <span className="font-mono text-xs font-bold text-orange-600 dark:text-orange-500">
                   0{idx + 1}
@@ -239,7 +244,7 @@ export default function HomePage() {
 
           {/* OUR VISION & OUR MISSION */}
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+            <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Eye className="h-5 w-5" />
@@ -255,7 +260,7 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+            <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Target className="h-5 w-5" />

@@ -51,6 +51,35 @@ body {
   }
 }
 
+.cv-line-trace {
+  position: relative;
+  overflow: hidden;
+}
+
+.cv-line-trace::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent, #f97316, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+  pointer-events: none;
+}
+
+.cv-line-trace:hover::before {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-line-trace::before {
+    transition: none;
+  }
+}
+
 @media print {
   body * {
     visibility: hidden !important;
