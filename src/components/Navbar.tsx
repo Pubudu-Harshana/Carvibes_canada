@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, Moon, Phone, ShoppingBag, Sun, X } from "lucide-react";
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF } from "@/data/products";
 import { useCart } from "@/context/CartContext";
@@ -20,8 +20,31 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const { totalItems, openCart } = useCart();
   const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(
+        Math.min(100, Math.max(0, (window.scrollY / max) * 100))
+      );
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/85 backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-[#070709]/85">
@@ -206,6 +229,17 @@ export default function Navbar() {
           </div>
         </div>
       )}
+
+      {/* Scroll-Linked Orange Progress Line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
+      >
+        <div
+          className="h-full origin-left bg-gradient-to-r from-orange-600 via-orange-500 to-amber-400 transition-[width] duration-75 ease-out"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
     </header>
   );
 }

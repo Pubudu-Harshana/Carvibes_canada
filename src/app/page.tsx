@@ -20,7 +20,12 @@ import {
 } from "@/data/products";
 import HeroSection from "@/components/HeroSection";
 import FlagshipShowcase from "@/components/FlagshipShowcase";
-import { AirflowBackdrop, SlantedDivider } from "@/components/MotorsportLines";
+import {
+  AirflowBackdrop,
+  BlueprintGrid,
+  CornerTicks,
+  SlantedDivider,
+} from "@/components/MotorsportLines";
 
 export default function HomePage() {
   return (
@@ -60,6 +65,7 @@ export default function HomePage() {
         id="about"
         className="relative overflow-hidden border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
       >
+        <BlueprintGrid />
         <AirflowBackdrop />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -105,7 +111,8 @@ export default function HomePage() {
 
             {/* Two Core Pillars Card Stack */}
             <div className="space-y-4 lg:col-span-5">
-              <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
+              <div className="cv-line-trace relative rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
+                <CornerTicks />
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Droplets className="h-5 w-5" />
                 </div>
@@ -119,7 +126,8 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
+              <div className="cv-line-trace relative rounded-2xl border border-zinc-200 bg-zinc-50 p-6 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-[#101015]">
+                <CornerTicks />
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Wrench className="h-5 w-5" />
                 </div>
@@ -212,6 +220,7 @@ export default function HomePage() {
         id="why-us"
         className="relative overflow-hidden border-b border-zinc-200 bg-white py-20 transition-colors dark:border-white/10 dark:bg-[#09090c] sm:py-24"
       >
+        <BlueprintGrid />
         <AirflowBackdrop />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -244,7 +253,8 @@ export default function HomePage() {
 
           {/* OUR VISION & OUR MISSION */}
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+            <div className="cv-line-trace relative rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+              <CornerTicks />
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Eye className="h-5 w-5" />
@@ -260,7 +270,8 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="cv-line-trace rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+            <div className="cv-line-trace relative rounded-2xl border border-zinc-200 bg-zinc-50 p-8 shadow-xs transition hover:border-orange-500/40 dark:border-white/10 dark:bg-gradient-to-br dark:from-[#111117] dark:to-[#0a0a0e]">
+              <CornerTicks />
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-orange-500/30 bg-orange-500/10 text-orange-500 dark:text-orange-400">
                   <Target className="h-5 w-5" />

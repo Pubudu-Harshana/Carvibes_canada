@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { FEATURED_LINES } from "@/data/products";
+import { CornerTicks } from "@/components/MotorsportLines";
 
 const HERO_SLIDES = [
   {
@@ -99,9 +100,8 @@ export default function HeroSection() {
       {/* ==================== MOBILE-ONLY STACKED HERO (< 768px) ==================== */}
       <div className="w-full overflow-x-clip bg-gradient-to-b from-[#fde047] via-[#fb923c] to-[#d95807] pt-7 pb-6 md:hidden">
         <div
-          className={`flex flex-col items-start px-4 transition-all duration-700 ease-out sm:px-5 ${
-            mounted ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
-          }`}
+          className={`flex flex-col items-start px-4 transition-all duration-700 ease-out sm:px-5 ${mounted ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            }`}
         >
           {/* 1. Tagline */}
           <div className="flex items-center gap-2 text-[10px] font-black italic tracking-[0.11em] text-zinc-950 uppercase min-[390px]:text-[11px]">
@@ -129,17 +129,19 @@ export default function HeroSection() {
             />
           </div>
 
-          {/* 3. Heading */}
-          <h2 className="mt-4 text-[24px] leading-[1.15] font-extrabold tracking-tight text-zinc-950 min-[414px]:text-[26px]">
-            Automotive Care Products &amp; Detailing Solutions
-          </h2>
+          {/* 3. Heading & 4. Description inside Blueprint Frame */}
+          <div className="relative mt-4 w-full border border-zinc-950/20 bg-zinc-950/[0.03] px-3.5 py-3 backdrop-blur-[4px]">
+            <CornerTicks colorClassName="border-orange-600" />
+            <h2 className="text-[24px] leading-[1.15] font-extrabold tracking-tight text-zinc-950 min-[414px]:text-[26px]">
+              Automotive Care Products &amp; Detailing Solutions
+            </h2>
 
-          {/* 4. Description */}
-          <p className="mt-2.5 text-[14px] leading-[1.55] font-medium text-zinc-950/90 min-[414px]:text-[15px]">
-            Professional car care formulas, paint protection, and complete
-            detailing workshop supplies engineered for performance and lasting
-            results.
-          </p>
+            <p className="mt-2 text-[14px] leading-[1.55] font-medium text-zinc-950/90 min-[414px]:text-[15px]">
+              Professional car care formulas, paint protection, and complete
+              detailing workshop supplies engineered for performance and lasting
+              results.
+            </p>
+          </div>
 
           {/* 5. Primary Button (44px+ touch target) */}
           <div className="mt-5 flex w-full flex-col items-start">
@@ -171,11 +173,10 @@ export default function HeroSection() {
               <div
                 key={`mobile-${slide.id}`}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 transition-all duration-700 ease-out ${
-                  isActive
-                    ? "translate-x-0 scale-100 opacity-100"
-                    : "translate-x-6 scale-[1.03] opacity-0"
-                }`}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${isActive
+                  ? "translate-x-0 scale-100 opacity-100"
+                  : "translate-x-6 scale-[1.03] opacity-0"
+                  }`}
               >
                 <Image
                   src={slide.mobileImage}
@@ -207,11 +208,10 @@ export default function HeroSection() {
                   className="flex h-8 items-center"
                 >
                   <span
-                    className={`block h-[3px] rounded-full transition-all duration-300 ${
-                      idx === activeSlide
-                        ? "w-7 bg-zinc-950"
-                        : "w-4 bg-zinc-950/35"
-                    }`}
+                    className={`block h-[3px] rounded-full transition-all duration-300 ${idx === activeSlide
+                      ? "w-7 bg-zinc-950"
+                      : "w-4 bg-zinc-950/35"
+                      }`}
                   />
                 </button>
               ))}
@@ -254,11 +254,10 @@ export default function HeroSection() {
               <div
                 key={slide.id}
                 aria-hidden={!isActive}
-                className={`absolute inset-0 transition-all duration-700 ease-out ${
-                  isActive
-                    ? "translate-x-0 scale-100 opacity-100"
-                    : "translate-x-8 scale-[1.03] opacity-0"
-                }`}
+                className={`absolute inset-0 transition-all duration-700 ease-out ${isActive
+                  ? "translate-x-0 scale-100 opacity-100"
+                  : "translate-x-8 scale-[1.03] opacity-0"
+                  }`}
               >
                 <Image
                   src={slide.image}
@@ -282,9 +281,8 @@ export default function HeroSection() {
         <div className="relative z-10 mx-auto flex min-h-[540px] max-w-7xl flex-col justify-center px-4 py-12 sm:px-10 lg:min-h-[580px] lg:px-12 lg:py-14">
           {/* Static Left Content Block (Cleanly separated from car bumper) */}
           <div
-            className={`max-w-md lg:max-w-[470px] transition-all duration-700 ease-out ${
-              mounted ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
-            }`}
+            className={`max-w-md lg:max-w-[470px] transition-all duration-700 ease-out ${mounted ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
+              }`}
           >
             {/* Eyebrow with 3 slanted motorsport slashes */}
             <div className="flex items-center gap-2 whitespace-nowrap text-[9.5px] font-black italic tracking-[0.08em] text-zinc-950 uppercase sm:gap-2.5 sm:text-[13.5px] sm:tracking-[0.14em] lg:-translate-y-4">
@@ -310,12 +308,21 @@ export default function HeroSection() {
               />
             </div>
 
-            <div className="lg:translate-y-4">
-              <p className="mt-7 text-[17px] font-bold text-zinc-950 sm:text-[19px]">
+            <div className="relative mt-5 max-w-[445px] border border-zinc-950/20 bg-zinc-950/[0.025] px-4 py-3.5 backdrop-blur-[4px] lg:translate-y-4">
+              <CornerTicks colorClassName="border-orange-600" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-1/3 w-px bg-zinc-950/[0.06]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-2/3 w-px bg-zinc-950/[0.06]"
+              />
+              <p className="relative text-[17px] font-bold text-zinc-950 sm:text-[19px]">
                 Automotive Care Products &amp; Detailing Solutions
               </p>
 
-              <p className="mt-2.5 max-w-[410px] text-[13.5px] leading-[1.55] font-medium text-zinc-950/85">
+              <p className="relative mt-2 max-w-[410px] text-[13.5px] leading-[1.55] font-medium text-zinc-950/85">
                 Professional car care formulas, paint protection, and complete
                 detailing workshop supplies engineered for performance and lasting
                 results.
@@ -355,11 +362,10 @@ export default function HeroSection() {
                     type="button"
                     onClick={() => setActiveSlide(idx)}
                     aria-label={`Show car ${idx + 1}`}
-                    className={`h-[3px] rounded-full transition-all duration-300 ${
-                      idx === activeSlide
-                        ? "w-7 bg-zinc-950"
-                        : "w-4 bg-zinc-950/30 hover:bg-zinc-950/60"
-                    }`}
+                    className={`h-[3px] rounded-full transition-all duration-300 ${idx === activeSlide
+                      ? "w-7 bg-zinc-950"
+                      : "w-4 bg-zinc-950/30 hover:bg-zinc-950/60"
+                      }`}
                   />
                 ))}
               </div>

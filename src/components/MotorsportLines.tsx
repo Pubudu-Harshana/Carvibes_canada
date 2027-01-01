@@ -23,6 +23,41 @@ export function SlantedDivider({ label }: { label: string }) {
   );
 }
 
+export function BlueprintGrid() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 mx-auto max-w-7xl border-x border-zinc-200/70 dark:border-white/[0.06]"
+    >
+      <div className="absolute inset-y-0 left-1/3 hidden w-px bg-zinc-200/70 dark:bg-white/[0.06] md:block" />
+      <div className="absolute inset-y-0 left-2/3 hidden w-px bg-zinc-200/70 dark:bg-white/[0.06] md:block" />
+    </div>
+  );
+}
+
+export function CornerTicks({
+  colorClassName = "border-orange-500",
+}: {
+  colorClassName?: string;
+} = {}) {
+  return (
+    <span aria-hidden="true" className="pointer-events-none">
+      <span
+        className={`absolute -top-px -left-px h-3 w-3 border-t-2 border-l-2 ${colorClassName}`}
+      />
+      <span
+        className={`absolute -top-px -right-px h-3 w-3 border-t-2 border-r-2 ${colorClassName}`}
+      />
+      <span
+        className={`absolute -bottom-px -left-px h-3 w-3 border-b-2 border-l-2 ${colorClassName}`}
+      />
+      <span
+        className={`absolute -bottom-px -right-px h-3 w-3 border-b-2 border-r-2 ${colorClassName}`}
+      />
+    </span>
+  );
+}
+
 export function AirflowBackdrop() {
   return (
     <svg
