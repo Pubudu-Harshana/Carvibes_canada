@@ -393,43 +393,68 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ==================== 4 PHOTOGRAPHIC CATEGORY CARDS STRIP ==================== */}
-      <div className="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 bg-[#050505] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
-        {CATEGORY_CARDS.map((card) => {
-          const Icon = card.Icon;
-          return (
-            <Link
-              key={card.id}
-              href={`/products?line=${encodeURIComponent(card.name)}`}
-              className="group relative flex min-h-[175px] flex-col justify-between overflow-hidden p-6 transition-colors sm:min-h-[190px]"
-            >
-              {/* Photographic Background */}
-              <Image
-                src={card.image}
-                alt={card.name}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover object-center opacity-75 transition-transform duration-500 ease-out group-hover:scale-110"
-              />
-              {/* Dark Left Scrim for Crisp Text Contrast */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050505]/95 via-[#050505]/70 to-[#050505]/25 transition-opacity duration-300 group-hover:opacity-90" />
+      {/* ==================== 4 PHOTOGRAPHIC CATEGORY CARDS ==================== */}
+      <div className="border-t border-zinc-200 bg-zinc-100/80 transition-colors dark:border-white/10 dark:bg-[#050505]">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            {CATEGORY_CARDS.map((card, idx) => {
+              const Icon = card.Icon;
+              return (
+                <Link
+                  key={card.id}
+                  href={`/products?line=${encodeURIComponent(card.name)}`}
+                  className="cv-line-trace group relative flex min-h-[215px] flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/80 bg-[#0b0b0f] p-5 shadow-md shadow-black/10 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-orange-500/55 hover:shadow-[0_12px_32px_-8px_rgba(249,115,22,0.35)] dark:border-white/10 dark:shadow-black/50 sm:min-h-[235px] sm:p-6"
+                >
+                  {/* Orange Corner Ticks */}
+                  <span className="pointer-events-none absolute inset-0 z-20">
+                    <CornerTicks />
+                  </span>
 
-              <div className="relative z-10">
-                <Icon className="h-6 w-6 text-orange-500 transition-transform duration-300 group-hover:-translate-y-0.5" />
-                <h2 className="mt-3 text-lg font-bold tracking-tight text-white">
-                  {card.name}
-                </h2>
-                <p className="mt-1 max-w-[200px] text-xs leading-relaxed text-zinc-300">
-                  {card.tagline}
-                </p>
-              </div>
+                  {/* Photographic Background */}
+                  <Image
+                    src={card.image}
+                    alt={card.name}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="object-cover object-center opacity-80 transition-all duration-500 ease-out group-hover:scale-110 group-hover:opacity-95"
+                  />
+                  {/* Bottom-to-Top Editorial Scrim for Crisp Text Contrast */}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-[#050505]/60 to-[#050505]/20 transition-opacity duration-300" />
+                  {/* Subtle Ambient Orange Glow on Hover */}
+                  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(249,115,22,0.22),transparent_65%)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-              <div className="relative z-10 mt-4">
-                <ArrowRight className="h-4 w-4 text-zinc-300 transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-orange-400" />
-              </div>
-            </Link>
-          );
-        })}
+                  {/* Top Row: Orange-Tinted Icon Badge + Index */}
+                  <div className="relative z-10 flex items-start justify-between">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-orange-500/35 bg-orange-500/15 text-orange-400 backdrop-blur-sm transition-all duration-300 group-hover:border-orange-500/70 group-hover:bg-orange-500 group-hover:text-white group-hover:shadow-[0_0_20px_rgba(249,115,22,0.45)]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-mono text-[11px] font-bold tracking-[0.18em] text-white/50 transition-colors duration-300 group-hover:text-orange-400">
+                      0{idx + 1}
+                    </span>
+                  </div>
+
+                  {/* Bottom Row: Title, Tagline & Action */}
+                  <div className="relative z-10 mt-8">
+                    <h2 className="text-lg font-bold tracking-tight text-white">
+                      {card.name}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+                      {card.tagline}
+                    </p>
+                    <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3">
+                      <span className="text-[11px] font-semibold tracking-[0.14em] text-zinc-300 uppercase transition-colors group-hover:text-orange-400">
+                        Explore
+                      </span>
+                      <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-white/5 text-white transition-all duration-300 group-hover:translate-x-0.5 group-hover:border-orange-500 group-hover:bg-orange-500">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
